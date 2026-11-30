@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MONOLITO — Plantilla brutalista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050505; --g1:#161616; --g2:#2b2b2b; --g3:#4a4a4a; --g4:#7d7d7d; --g5:#b9b9b9; --ink:#ececec;
+  --display:"Big Shoulders Display","Impact","Arial Narrow",sans-serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--ink:#ececec}}
+:root[data-theme="dark"]{--bg:#050505;--ink:#ececec}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--g5);outline-offset:3px}
+
+/* Fondo difuminado negro → gris */
+.fondo{position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(60% 50% at 50% 100%,#6b6b6b 0%,transparent 70%),
+    radial-gradient(40% 40% at 15% 30%,#2a2a2a 0%,transparent 70%),
+    linear-gradient(180deg,#000 0%,#0d0d0d 45%,#303030 100%);
+  filter:blur(24px);transform:scale(1.1)}
+.foco{position:fixed;left:50%;top:-10vh;width:90vmax;height:110vh;z-index:-1;transform:translateX(-50%);
+  background:conic-gradient(from 160deg at 50% 0%,transparent 0 12deg,rgba(255,255,255,.10) 20deg,transparent 28deg 332deg,rgba(255,255,255,.10) 340deg,transparent 348deg);
+  filter:blur(18px);pointer-events:none}
+
+/* Navegación */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(14px + env(safe-area-inset-top,0px)) 24px 14px;background:linear-gradient(#000,transparent)}
+nav b{font:900 1.6rem/1 var(--display);letter-spacing:.04em}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:8px 14px;text-decoration:none;font-weight:600;font-size:.9rem;border:2px solid transparent}
+nav a:hover{background:var(--ink);color:#000;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+
+/* Héroe */
+.heroe{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.columnas{position:absolute;inset:0;display:flex;align-items:flex-end;gap:0}
+.col{flex:1;height:var(--h);background:linear-gradient(180deg,var(--c1),var(--c2));
+  clip-path:polygon(0 var(--t),100% 0,100% 100%,0 100%);
+  transform:translateY(105%);animation:emerger 1.4s cubic-bezier(.7,0,.15,1) forwards;animation-delay:var(--d);
+  border-right:2px solid #000}
+.col:nth-child(even){clip-path:polygon(0 0,100% var(--t),100% 100%,0 100%)}
+@keyframes emerger{to{transform:translateY(0)}}
+.heroe h1{position:relative;z-index:2;margin:0;padding:0 24px 6vh;font:900 clamp(4.5rem,22vw,20rem)/.82 var(--display);
+  letter-spacing:-.01em;text-transform:uppercase;mix-blend-mode:difference;color:#fff;
+  clip-path:inset(100% 0 0 0);animation:revelar 1s cubic-bezier(.7,0,.15,1) 1.9s forwards}
+@keyframes revelar{to{clip-path:inset(0 0 0 0)}}
+.heroe p.lema{position:absolute;z-index:3;top:22vh;left:24px;max-width:30ch;margin:0;font-size:1.05rem;
+  padding:14px 16px;background:#000;border-left:6px solid var(--g5);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+
+/* Teatro: telón, foco y viñeta */
+.telon{position:absolute;top:0;bottom:0;width:52%;z-index:5;background:linear-gradient(90deg,#000,#0a0a0a);pointer-events:none;animation:abrir 1.5s cubic-bezier(.75,0,.2,1) .6s forwards}
+.telon.izq{left:0;clip-path:polygon(0 0,100% 0,88% 100%,0 100%);--dx:-105%}
+.telon.der{right:0;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);--dx:105%}
+@keyframes abrir{to{transform:translateX(var(--dx))}}
+.luz{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;animation:aparecer 1.2s 1.6s forwards;
+  background:radial-gradient(circle 30vmax at var(--x,50%) var(--y,35%),rgba(255,255,255,.26),transparent 70%);mix-blend-mode:screen}
+@keyframes aparecer{to{opacity:1}}
+.heroe::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 0 0 18vmax 6vmax #000}
+
+/* Secciones */
+section{padding:12vh 24px}
+.manifiesto{max-width:1100px;margin:0 auto}
+.manifiesto h2{margin:0 0 32px;font:900 clamp(2.6rem,8vw,6.5rem)/.9 var(--display);text-transform:uppercase}
+.manifiesto p{max-width:62ch;font-size:1.1rem;color:var(--g5)}
+
+.obra{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;max-width:1200px;margin:0 auto;border:4px solid var(--ink)}
+.pieza{position:relative;min-height:360px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(0deg,var(--g2),var(--g1));border-right:4px solid var(--ink);overflow:hidden;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.pieza:last-child{border-right:0}
+.pieza::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--alto);background:var(--g3);
+  clip-path:polygon(0 40%,100% 0,100% 100%,0 100%);transition:height .5s cubic-bezier(.7,0,.15,1)}
+.pieza:hover::before,.pieza:focus-within::before{height:100%}
+.pieza>*{position:relative}
+.pieza h3{margin:0 0 8px;font:900 2.4rem/.95 var(--display);text-transform:uppercase}
+.pieza p{margin:0 0 16px;color:var(--g5);font-size:.95rem}
+.pieza a{align-self:flex-start;padding:10px 18px;background:var(--ink);color:#000;font-weight:600;text-decoration:none;
+  clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.pieza a:hover{background:#fff}
+
+.contacto{max-width:1100px;margin:0 auto;border-top:4px solid var(--ink);padding-top:6vh}
+.contacto h2{margin:0 0 24px;font:900 clamp(3rem,12vw,10rem)/.85 var(--display);text-transform:uppercase}
+.contacto a.boton{display:inline-block;padding:16px 36px;background:var(--ink);color:#000;font:900 1.4rem/1 var(--display);
+  text-decoration:none;text-transform:uppercase;box-shadow:10px 10px 0 var(--g3);transition:transform .15s,box-shadow .15s}
+.contacto a.boton:hover{transform:translate(10px,10px);box-shadow:0 0 0 var(--g3)}
+footer{padding:32px 24px calc(32px + env(safe-area-inset-bottom,0px));color:var(--g4);font-size:.85rem;max-width:1100px;margin:0 auto}
+
+@media (max-width:640px){
+  nav ul li:not(:last-child){display:none}
+  .heroe p.lema{top:16vh}
+  .pieza{border-right:0;border-bottom:4px solid var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  .col{animation:none;transform:none}.heroe h1{animation:none;clip-path:none}.telon{display:none}.luz{animation:none;opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"></div>
+<div class="foco" aria-hidden="true"></div>
+
+<nav>
+  <b>MONOLITO</b>
+  <ul>
+    <li><a href="#manifiesto">Estudio</a></li>
+    <li><a href="#obra">Obra</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header class="heroe" id="escena">
+  <div class="telon izq" aria-hidden="true"></div>
+  <div class="telon der" aria-hidden="true"></div>
+  <div class="luz" aria-hidden="true"></div>
+  <div class="columnas" aria-hidden="true">
+    <div class="col" style="--h:46%;--t:14%;--d:.0s;--c1:#6a6a6a;--c2:#1c1c1c"></div>
+    <div class="col" style="--h:72%;--t:10%;--d:.15s;--c1:#8c8c8c;--c2:#262626"></div>
+    <div class="col" style="--h:58%;--t:18%;--d:.3s;--c1:#505050;--c2:#141414"></div>
+    <div class="col" style="--h:92%;--t:8%;--d:.45s;--c1:#a4a4a4;--c2:#2e2e2e"></div>
+    <div class="col" style="--h:64%;--t:16%;--d:.6s;--c1:#5e5e5e;--c2:#181818"></div>
+    <div class="col" style="--h:80%;--t:12%;--d:.75s;--c1:#7a7a7a;--c2:#222"></div>
+    <div class="col" style="--h:40%;--t:20%;--d:.9s;--c1:#464646;--c2:#101010"></div>
+  </div>
+  <p class="lema">Estudio de arquitectura y diseño. Hormigón, sombra y ángulos que no piden perdón.</p>
+  <h1>Monolito</h1>
+</header>
+
+<section id="manifiesto">
+  <div class="manifiesto">
+    <h2>Construimos lo que se queda en pie.</h2>
+    <p>Sin adornos que se caigan con el tiempo. Cada proyecto parte de una masa, una luz y una decisión. Lo demás se quita. Reemplaza este texto con la presentación de tu marca, estudio o proyecto.</p>
+  </div>
+</section>
+
+<section id="obra">
+  <div class="obra">
+    <article class="pieza" style="--alto:35%">
+      <h3>Torre Umbral</h3>
+      <p>Vivienda colectiva en hormigón visto, 18 plantas.</p>
+      <a href="#contacto">Ver proyecto</a>
+    </article>
+    <article class="pieza" style="--alto:55%">
+      <h3>Teatro Cantera</h3>
+      <p>Sala de 600 butacas excavada en roca y acero.</p>
+      <a href="#contacto">Ver proyecto</a>
+    </article>
+    <article class="pieza" style="--alto:25%">
+      <h3>Archivo Sur</h3>
+      <p>Biblioteca subterránea con luz cenital controlada.</p>
+      <a href="#contacto">Ver proyecto</a>
+    </article>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contacto">
+    <h2>Hablemos.</h2>
+    <a class="boton" href="mailto:hola@ejemplo.com">Escribir al estudio</a>
+  </div>
+</section>
+
+<footer>© 2026 Monolito. Plantilla editable: cambia textos, tonos y alturas de columna desde las variables CSS.</footer>
+<script>
+(function(){
+  var e=document.getElementById('escena');
+  if(!e||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  e.addEventListener('pointermove',function(ev){
+    var r=e.getBoundingClientRect();
+    e.style.setProperty('--x',((ev.clientX-r.left)/r.width*100)+'%');
+    e.style.setProperty('--y',((ev.clientY-r.top)/r.height*100)+'%');
+  });
+})();
+</script>
+</body>
+</html>

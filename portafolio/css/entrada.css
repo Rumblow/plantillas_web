@@ -1,0 +1,40 @@
+/* ==========================================================
+   entrada.css — pantalla inicial: un punto de luz
+   ========================================================== */
+
+.entrada {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  background: #000;
+  transition: opacity 1.2s ease .6s;
+}
+.entrada.abre { opacity: 0; pointer-events: none; }
+
+.entrada__boton {
+  display: grid; justify-items: center; gap: 1.8rem;
+  padding: 2rem;
+  background: none; border: 0; cursor: pointer;
+  color: var(--tinta-suave);
+  font-family: var(--fuente-texto); font-style: italic; font-size: 1.2rem; letter-spacing: .06em;
+  transition: color .5s ease;
+}
+.entrada__boton:hover { color: var(--tinta); }
+.entrada__boton:focus-visible { outline: none; }
+.entrada__boton:focus-visible .entrada__punto { outline: 2px solid #fff; outline-offset: 10px; }
+
+.entrada__punto {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #ff4a3a;
+  box-shadow: 0 0 24px 6px rgba(255, 70, 50, .75), 0 0 120px 30px rgba(170, 24, 16, .55);
+  animation: respirar 4.5s ease-in-out infinite;
+  transition: transform 1.8s cubic-bezier(.65, 0, .25, 1);
+}
+.entrada__texto { transition: opacity .5s ease; }
+
+/* Al tocar: la luz se expande y cubre la pantalla, y luego se disuelve en la escena */
+.entrada.abre .entrada__punto { transform: scale(90); animation: none; }
+.entrada.abre .entrada__texto { opacity: 0; }
+
+@keyframes respirar {
+  50% { opacity: .6; box-shadow: 0 0 18px 4px rgba(255, 70, 50, .55), 0 0 90px 22px rgba(170, 24, 16, .4); }
+}

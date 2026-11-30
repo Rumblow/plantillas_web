@@ -1,0 +1,69 @@
+/* ==========================================================
+   arco.css — el arco rojo, sus rieles y el hueco superior
+   ========================================================== */
+
+/* Largo del recorrido: 4 paradas de una pantalla cada una */
+.pagina { position: relative; height: 400vh; }
+.parada { height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* Arco: nace arriba y se extiende hasta el final de la página */
+.arco {
+  position: absolute; z-index: 1;
+  top: var(--margen-superior);
+  bottom: 0;
+  left: 50%;
+  width: var(--W);
+  margin-left: calc(var(--W) / -2);
+  border-radius: calc(var(--W) / 2) calc(var(--W) / 2) 0 0;
+  /* Fijo respecto a la pantalla: siempre más oscuro arriba y más incandescente abajo */
+  background: linear-gradient(180deg, #4d0d0a 0%, #932512 55%, #d4421f 100%) fixed;
+  box-shadow: 0 0 150px rgba(150, 20, 14, .45);
+  opacity: 0;
+  animation: aparecer 3.6s ease .3s forwards;
+}
+
+/* Textura de impresión sobre el rojo */
+.arco::before,
+.galeria__arco::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  opacity: .55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.45'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
+/* Hueco superior: el vacío del que parte el disco */
+.arco__hueco {
+  position: absolute;
+  top: calc(var(--W) * .26);
+  left: calc(50% - var(--D) / 2);
+  width: var(--D); height: var(--D);
+  border-radius: 50%;
+  background: #000;
+  box-shadow: inset 0 0 70px 14px #000, 0 0 0 1.5px rgba(230, 70, 50, .3);
+}
+
+/* Rieles por donde corre el disco */
+/* Nacen del borde del hueco con un degradado: no se ve su extremo superior */
+.riel {
+  --nace: calc(var(--W) * .12); /* distancia en la que el riel aparece por completo */
+  position: absolute;
+  top: calc(var(--W) * .54);
+  bottom: 0;
+  width: calc(var(--W) * .022);
+  background: linear-gradient(180deg, transparent 0, var(--fondo) var(--nace));
+}
+.riel::before,
+.riel::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0, rgba(224, 71, 43, .7) var(--nace));
+  filter: drop-shadow(0 0 8px rgba(224, 71, 43, .55));
+}
+.riel::before { left: -2px; }
+.riel::after  { right: -2px; }
+.riel--izq { left: calc(50% - var(--D) / 2); }
+.riel--der { left: calc(50% + var(--D) / 2 - var(--W) * .022); }

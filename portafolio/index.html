@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-entrar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portafolio</title>
+  <meta name="description" content="Portafolio: una selección de obras, presentada como una función de teatro.">
+  <meta name="theme-color" content="#0a0808">
+
+  <!-- Vista previa al compartir el enlace (agrega og:image y og:url con tus datos reales) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portafolio">
+  <meta property="og:description" content="Una selección de obras, presentada como una función de teatro.">
+
+  <!-- Icono de la pestaña: un arco rojo con su vacío -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0808'/%3E%3Cpath d='M12 64V30a20 20 0 0 1 40 0v34z' fill='%23c8341e'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23000'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@500;600&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/arco.css">
+  <link rel="stylesheet" href="css/disco.css">
+  <link rel="stylesheet" href="css/galeria.css">
+  <link rel="stylesheet" href="css/detalle.css">
+  <link rel="stylesheet" href="css/actos.css">
+  <link rel="stylesheet" href="css/foco.css">
+  <link rel="stylesheet" href="css/entrada.css">
+
+  <!-- Sin JavaScript no hay entrada ni animaciones en pausa -->
+  <noscript><style>
+    .entrada { display: none; }
+    html.sin-entrar, html.sin-entrar body { overflow: auto; }
+    html.sin-entrar * { animation-play-state: running !important; }
+  </style></noscript>
+</head>
+<body>
+
+  <!-- Entrada: un punto de luz en la oscuridad -->
+  <div class="entrada" id="entrada">
+    <button class="entrada__boton" id="entrar" type="button">
+      <span class="entrada__punto" aria-hidden="true"></span>
+      <span class="entrada__texto">Toca la luz para entrar</span>
+    </button>
+  </div>
+
+  <!-- Ambiente: luz roja desde abajo y foco que sigue al cursor -->
+  <div class="luz" aria-hidden="true"><div class="luz__brillo"></div></div>
+  <div class="foco" id="foco" aria-hidden="true"></div>
+
+  <!-- Indicador de actos -->
+  <nav class="actos" id="actos" aria-label="Actos">
+    <p class="actos__numero"><span class="actos__etiqueta">Acto</span> <span id="acto-numero">I</span></p>
+    <div class="actos__marcas" id="marcas"></div>
+  </nav>
+
+  <!-- Acceso a la sala -->
+  <a class="acceso-enlace" id="acceso-enlace" href="acceso.html">Acceso</a>
+
+  <!-- Recorrido: cada .parada es una sección de la página -->
+  <main class="pagina" id="principal">
+    <div class="parada" id="inicio"></div>
+    <div class="parada" id="obras"></div>
+    <div class="parada" id="sobre-mi"></div>
+    <div class="parada" id="contacto"></div>
+
+    <!-- Arco rojo con sus rieles (los rieles van antes del hueco para que este los cubra) -->
+    <div class="arco" aria-hidden="true">
+      <div class="riel riel--izq"></div>
+      <div class="riel riel--der"></div>
+      <div class="arco__hueco"></div>
+    </div>
+  </main>
+
+  <!-- Disco negro: acompaña el scroll, cambia de título y guarda el contenido de cada parada -->
+  <div class="disco" id="disco">
+    <div class="disco__texto" id="texto" aria-live="polite">
+      <h1><button type="button" id="titulo">Portafolio</button></h1>
+      <p id="subtitulo">Desciende</p>
+    </div>
+
+    <!-- Parada "Obras": miniaturas (las crea main.js) y acceso a la galería completa -->
+    <div class="disco__obras" id="obras-panel">
+      <div class="disco__miniaturas" id="miniaturas"></div>
+      <button class="disco__explorar" id="explorar-obras" type="button">Ver las 5 obras →</button>
+    </div>
+
+    <!-- Parada "Sobre mí": escribe aquí tu frase -->
+    <p class="disco__panel disco__panel--sobre" id="panel-sobre">Creo obras que viven en la penumbra.</p>
+
+    <!-- Parada "Contacto": reemplaza los enlaces por los tuyos -->
+    <div class="disco__panel disco__panel--contacto" id="panel-contacto">
+      <a href="mailto:hola@tudominio.com">Correo</a>
+      <a href="https://instagram.com/tuusuario" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linkedin.com/in/tuusuario" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- Galería: el arco se voltea en horizontal y muestra las tarjetas -->
+  <section class="galeria" id="galeria" role="dialog" aria-modal="true" aria-label="Obras" aria-hidden="true">
+    <div class="galeria__fondo"></div>
+    <div class="galeria__arco" aria-hidden="true">
+      <div class="riel riel--izq"></div>
+      <div class="riel riel--der"></div>
+      <div class="arco__hueco"></div>
+    </div>
+    <h2 class="galeria__titulo">Obras</h2>
+    <div class="galeria__pista" id="pista" tabindex="0" aria-label="Obras: desliza horizontalmente"></div>
+    <div class="galeria__controles" id="gal-controles">
+      <button type="button" id="gal-ant" aria-label="Obra anterior">←</button>
+      <span class="galeria__contador" id="gal-contador">01 / 05</span>
+      <button type="button" id="gal-sig" aria-label="Obra siguiente">→</button>
+    </div>
+    <button class="galeria__cerrar" id="cerrar" type="button">Cerrar</button>
+
+    <!-- Detalle de una obra -->
+    <article class="detalle" id="detalle" aria-hidden="true">
+      <div class="detalle__vista" id="det-vista"></div>
+      <div class="detalle__cuerpo" id="det-cuerpo">
+        <p class="detalle__meta" id="det-meta"></p>
+        <h2 id="det-titulo"></h2>
+        <p class="detalle__desc" id="det-desc"></p>
+        <ul class="detalle__herramientas" id="det-herr"></ul>
+        <p class="detalle__cta" id="det-cta" hidden>
+          <a class="detalle__enlace" id="det-enlace" href="#" target="_blank" rel="noopener">Ver proyecto ↗</a>
+        </p>
+        <div class="detalle__nav">
+          <button type="button" id="det-ant">← Anterior</button>
+          <span class="detalle__contador" id="det-contador"></span>
+          <button type="button" id="det-sig">Siguiente →</button>
+        </div>
+      </div>
+      <button class="detalle__cerrar" id="det-cerrar" type="button">Volver a las obras</button>
+    </article>
+  </section>
+
+  <!-- Acabados: viñeta y grano -->
+  <div class="vineta" aria-hidden="true"></div>
+  <div class="grano" aria-hidden="true"></div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/galeria.js"></script>
+  <script src="js/foco.js"></script>
+  <script src="js/entrada.js"></script>
+</body>
+</html>

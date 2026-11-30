@@ -1,0 +1,16 @@
+/* ==========================================================
+   foco.css — resplandor rojo tenue que sigue al cursor
+   Solo en dispositivos con mouse.
+   ========================================================== */
+
+.foco {
+  position: fixed; inset: 0; z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgba(255, 110, 80, .17), transparent 70%);
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.foco.visible { opacity: 1; }
+
+@media (hover: none), (pointer: coarse) { .foco { display: none; } }

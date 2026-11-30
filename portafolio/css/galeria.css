@@ -1,0 +1,218 @@
+/* ==========================================================
+   galeria.css — el arco en horizontal y las tarjetas
+   Secuencia al abrir:
+     1. La galería aparece sobre la página (el arco "réplica" es idéntico al real)
+     2. La réplica gira 90° y se reduce hasta caber en pantalla
+     3. Aparecen el título, las tarjetas y el botón de cerrar
+   Al cerrar ocurre lo mismo en orden inverso.
+   ========================================================== */
+
+:root {
+  --s: .7;          /* escala del arco horizontal (la calcula main.js) */
+  --arriba: 0px;    /* posición del arco al abrir (la calcula main.js) */
+}
+
+html.galeria-abierta,
+html.galeria-abierta body { overflow: hidden; }
+
+.galeria {
+  /* Posición del centro del hueco una vez girado el arco */
+  --hx: calc(50vw - (50vh - var(--arriba) - var(--W) * .54) * var(--s));
+  /* Tamaño de las tarjetas: caben entre los dos rieles */
+  --alto: calc(var(--D) * var(--s) * .84);
+  --ancho: calc(var(--D) * var(--s) * .66);
+
+  position: fixed; inset: 0; z-index: 15;
+  overflow: hidden;
+  visibility: hidden; opacity: 0;
+  transition: opacity .35s ease, visibility 0s linear .35s;
+}
+.galeria.activa { visibility: visible; opacity: 1; transition: opacity .35s ease, visibility 0s; }
+
+.galeria__fondo {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 110%, rgba(150, 24, 16, .5), transparent 70%),
+    var(--fondo);
+}
+
+/* Arco réplica: parte exactamente donde está el arco real y gira alrededor del centro de la pantalla */
+.galeria__arco {
+  position: absolute;
+  left: 50%; width: var(--W);
+  margin-left: calc(var(--W) / -2);
+  top: var(--arriba);
+  height: calc(var(--arriba) * -1 + 220vh);
+  transform-origin: 50% calc(50vh - var(--arriba));
+  border-radius: calc(var(--W) / 2) calc(var(--W) / 2) 0 0;
+  background: linear-gradient(180deg,
+    #4d0d0a calc(var(--arriba) * -1),
+    #932512 calc(var(--arriba) * -1 + 55vh),
+    #d4421f calc(var(--arriba) * -1 + 100vh));
+  box-shadow: 0 0 150px rgba(150, 20, 14, .45);
+  transform: rotate(0deg) scale(1);
+  transition: transform 1.4s cubic-bezier(.65, 0, .25, 1) .3s;
+  will-change: transform;
+}
+.galeria.abierta .galeria__arco {
+  transform: rotate(-90deg) scale(var(--s));
+  transition-delay: .4s;
+}
+
+/* Título dentro del hueco (en pantallas angostas, arriba a la izquierda) */
+.galeria__titulo {
+  position: absolute;
+  left: var(--hx); top: 50vh;
+  transform: translate(-50%, -50%);
+  font-family: var(--fuente-titulo);
+  font-weight: 900;
+  font-size: calc(var(--D) * var(--s) * .138);
+  letter-spacing: .015em;
+  text-shadow: 0 0 22px rgba(255, 255, 255, .28), 0 0 70px rgba(200, 30, 20, .45);
+}
+@media (max-width: 1000px) {
+  .galeria__titulo {
+    left: 1.5rem; top: calc(env(safe-area-inset-top, 0px) + 1.2rem);
+    transform: none; font-size: 1.7rem;
+  }
+}
+
+/* Pista: las tarjetas corren en horizontal entre los rieles */
+.galeria__pista {
+  --pad: max(calc(var(--hx) + var(--D) * var(--s) * .5 + 2.5rem), 1.5rem);
+  position: absolute; inset: 0;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0 8rem 0 var(--pad);
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--pad);
+  scrollbar-width: none;
+  cursor: grab;
+}
+.galeria__pista.arrastrando {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+@media (max-width: 1000px) {
+  .galeria__pista {
+    --pad: 1.5rem;
+    padding: 0 3rem 0 var(--pad);
+  }
+}
+.galeria__pista::-webkit-scrollbar { display: none; }
+.galeria__pista:focus-visible { outline: none; }
+
+/* Todo lo que aparece al final de la apertura */
+.galeria__pista,
+.galeria__titulo,
+.galeria__cerrar,
+.galeria__controles { opacity: 0; transition: opacity .3s ease; }
+.galeria__pista,
+.galeria__controles { pointer-events: none; }
+
+.galeria.abierta .galeria__pista,
+.galeria.abierta .galeria__titulo,
+.galeria.abierta .galeria__cerrar,
+.galeria.abierta .galeria__controles { opacity: 1; transition: opacity .8s ease 1.8s; }
+.galeria.abierta .galeria__pista,
+.galeria.abierta .galeria__controles { pointer-events: auto; }
+
+.galeria.detalle-abierto .galeria__cerrar,
+.galeria.detalle-abierto .galeria__controles {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .25s ease !important;
+}
+
+/* Tarjetas */
+.tarjeta {
+  flex: none;
+  cursor: pointer;
+  width: var(--ancho); height: var(--alto);
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--fondo);
+  border: 1px solid rgba(224, 71, 43, .4);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
+  transition: border-color .5s ease, box-shadow .5s ease, transform .4s ease;
+}
+.tarjeta:hover {
+  border-color: rgba(255, 110, 85, .8);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .6), 0 0 40px rgba(190, 30, 20, .4);
+  transform: translateY(-4px);
+}
+.tarjeta__vista { flex: 1; position: relative; }
+.tarjeta__num {
+  position: absolute; top: .75rem; left: .85rem;
+  font-family: var(--fuente-poster); font-size: .85rem; letter-spacing: .12em;
+  color: rgba(255, 255, 255, .78);
+  background: rgba(10, 8, 8, .65);
+  padding: .15rem .5rem;
+  border: 1px solid rgba(224, 71, 43, .4);
+}
+.tarjeta__pie { padding: .9rem 1rem 1.1rem; }
+.tarjeta h3 {
+  font-family: var(--fuente-titulo); font-weight: 900;
+  font-size: clamp(1rem, calc(var(--D) * var(--s) * .055), 1.45rem);
+  line-height: 1.15;
+}
+.tarjeta p {
+  margin-top: .3rem;
+  font-style: italic; font-weight: 500;
+  font-size: clamp(.85rem, calc(var(--D) * var(--s) * .04), 1.1rem);
+  color: var(--tinta-suave);
+}
+
+/* Controles inferiores de la galería */
+.galeria__controles {
+  position: absolute;
+  left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 1.4rem);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: .9rem;
+  padding: .35rem .8rem;
+  background: rgba(10, 8, 8, .82);
+  border: 1px solid rgba(224, 71, 43, .45);
+  border-radius: 999px;
+}
+.galeria__controles button {
+  background: none; border: 0; padding: .2rem .55rem;
+  font-family: var(--fuente-texto); font-weight: 600; font-size: 1.1rem;
+  color: var(--tinta); cursor: pointer;
+  transition: color .3s ease, transform .3s ease;
+}
+.galeria__controles button:hover,
+.galeria__controles button:focus-visible {
+  color: #ff6a50; outline: none;
+}
+.galeria__contador {
+  font-family: var(--fuente-poster); font-size: .92rem; letter-spacing: .12em;
+  color: var(--tinta-suave); min-width: 3.8rem; text-align: center;
+}
+
+/* Botón de cerrar */
+.galeria__cerrar {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 1.4rem); right: 1.5rem;
+  padding: .5rem 1.4rem;
+  font-family: var(--fuente-texto); font-weight: 600; font-size: 1.15rem;
+  color: var(--tinta);
+  background: rgba(10, 8, 8, .82);
+  border: 1px solid rgba(224, 71, 43, .6);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity .3s ease, border-color .4s ease;
+}
+.galeria__cerrar:hover,
+.galeria__cerrar:focus-visible { border-color: #fff; outline: none; }
+.galeria:not(.abierta) .galeria__cerrar { pointer-events: none; }
+
+/* Imágenes provisionales de las obras (reemplázalas por tus imágenes con background-image) */
+.vista-1 { background: radial-gradient(circle at 50% 58%, #000 0 24%, transparent 25%), linear-gradient(180deg, #4d0d0a, #c8341e); }
+.vista-2 { background: radial-gradient(ellipse at 50% 100%, #d4421f, #3a0707 55%, #0a0808 82%); }
+.vista-3 { background: linear-gradient(90deg, #0a0808 0 30%, #932512 30% 34%, #0a0808 34% 66%, #932512 66% 70%, #0a0808 70%); }
+.vista-4 { background: radial-gradient(circle at 50% 40%, #fff 0 3%, #5c0d0b 4%, #0a0808 58%); }
+.vista-5 { background: conic-gradient(from 200deg at 50% 100%, #0a0808, #b8321f, #0a0808 40%, #0a0808); }
+
+.tarjeta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.tarjeta__vista { background-size: cover; background-position: center; }
