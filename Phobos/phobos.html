@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Phobos — Ropa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=UnifrakturCook:wght@700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body>
+    <!-- Textura de fondo pictórico -->
+    <div class="fondo" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg">
+            <filter id="grano-papel">
+                <feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="4" seed="7" />
+                <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .14  0 0 0 1.6 -.55" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grano-papel)" />
+        </svg>
+    </div>
+
+    <!-- Cabecera principal -->
+    <header class="cabecera">
+        <div class="contenedor cabecera-interior">
+            <div class="cabecera-identidad">
+                <a class="marca" href="#inicio">Phobos</a>
+                <span class="cabecera-temporada">Edición de invierno</span>
+            </div>
+
+            <nav class="navegacion" aria-label="Secciones principales">
+                <a href="#coleccion">Colección</a>
+                <a href="#manifiesto">Manifiesto</a>
+                <a href="#boletin">Boletín</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <!-- Franja 1: Portada / Frontispicio -->
+        <section class="franja-portada" aria-label="Presentación">
+            <div class="contenedor">
+                <div class="portada">
+                    <div class="portada-contenido">
+                        <h1>Phobos</h1>
+                        <p class="portada-lema">Ropa para quienes velan de noche.</p>
+                        <div class="portada-acciones">
+                            <a class="boton" href="#coleccion">Ver la colección</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Franja 2: Catálogo de láminas -->
+        <section id="coleccion" class="franja-coleccion" aria-labelledby="titulo-coleccion">
+            <div class="contenedor">
+                <header class="encabezado-seccion">
+                    <h2 id="titulo-coleccion">Colección de invierno</h2>
+                    <p>Cuatro piezas de abrigo cortadas en tejidos pesados y teñidas en tonos de tierra y carbón.</p>
+                </header>
+
+                <div class="rejilla-coleccion">
+                    <article class="lamina">
+                        <a class="lamina-enlace" href="#coleccion">
+                            <div class="lamina-ilustracion">
+                                <img src="assets/img/tunica.svg" alt="Grabado de la Túnica Vigía" width="100" height="120">
+                            </div>
+                            <div class="lamina-cuerpo">
+                                <h3>Túnica Vigía</h3>
+                                <p class="lamina-material">Lino pesado, negro</p>
+                            </div>
+                            <div class="lamina-pie">
+                                <span class="lamina-corte">Caída recta</span>
+                                <strong class="lamina-precio">$180</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="lamina">
+                        <a class="lamina-enlace" href="#coleccion">
+                            <div class="lamina-ilustracion">
+                                <img src="assets/img/capa.svg" alt="Grabado de la Capa Penumbra" width="100" height="120">
+                            </div>
+                            <div class="lamina-cuerpo">
+                                <h3>Capa Penumbra</h3>
+                                <p class="lamina-material">Lana batida, granate</p>
+                            </div>
+                            <div class="lamina-pie">
+                                <span class="lamina-corte">Cierre al cuello</span>
+                                <strong class="lamina-precio">$240</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="lamina">
+                        <a class="lamina-enlace" href="#coleccion">
+                            <div class="lamina-ilustracion">
+                                <img src="assets/img/camisa.svg" alt="Grabado de la Camisa Ala" width="100" height="120">
+                            </div>
+                            <div class="lamina-cuerpo">
+                                <h3>Camisa Ala</h3>
+                                <p class="lamina-material">Algodón crudo, hueso</p>
+                            </div>
+                            <div class="lamina-pie">
+                                <span class="lamina-corte">Puño ancho</span>
+                                <strong class="lamina-precio">$120</strong>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="lamina">
+                        <a class="lamina-enlace" href="#coleccion">
+                            <div class="lamina-ilustracion">
+                                <img src="assets/img/abrigo.svg" alt="Grabado del Abrigo Lanza" width="100" height="120">
+                            </div>
+                            <div class="lamina-cuerpo">
+                                <h3>Abrigo Lanza</h3>
+                                <p class="lamina-material">Paño tupido, sepia</p>
+                            </div>
+                            <div class="lamina-pie">
+                                <span class="lamina-corte">Doble botonadura</span>
+                                <strong class="lamina-precio">$320</strong>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Franja 3: Pliego del Manifiesto -->
+        <section id="manifiesto" class="franja-manifiesto" aria-labelledby="titulo-manifiesto">
+            <div class="contenedor">
+                <div class="pliego-manifiesto">
+                    <div class="manifiesto-lateral">
+                        <h2 id="titulo-manifiesto">Manifiesto</h2>
+                        <p class="manifiesto-nota">Oficio de aguja y plancha de grabado.</p>
+                    </div>
+
+                    <blockquote class="manifiesto-cita">
+                        Cada prenda de Phobos se dibuja primero como un grabado: línea sobre línea, sombra sobre sombra.
+                        Después se cose en tejidos pesados y colores de tierra, para durar más que el miedo que le da
+                        nombre.
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- Franja 4: Cédula del Boletín -->
+        <section id="boletin" class="franja-boletin" aria-labelledby="titulo-boletin">
+            <div class="contenedor">
+                <div class="cedula-boletin">
+                    <h2 id="titulo-boletin">Boletín</h2>
+                    <p class="cedula-descripcion">Recibe aviso en tu correo cuando salga del taller una nueva colección.</p>
+
+                    <form id="formulario-boletin" class="formulario-boletin" novalidate>
+                        <label class="solo-lectores" for="correo-boletin">Correo electrónico</label>
+                        <input
+                            id="correo-boletin"
+                            class="campo-correo"
+                            type="email"
+                            name="email"
+                            placeholder="tu@correo.com"
+                            autocomplete="email"
+                            required>
+                        <button class="boton" type="submit">Suscribirme</button>
+                    </form>
+
+                    <p id="estado-boletin" class="estado-boletin" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página / Colofón -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <div class="pie-rejilla">
+                <div class="pie-bloque">
+                    <a class="marca" href="#inicio">Phobos</a>
+                    <p>Prendas de abrigo trazadas como grabados y cosidas para perdurar.</p>
+                </div>
+
+                <div class="pie-bloque">
+                    <h3 class="pie-titulo">Secciones</h3>
+                    <ul class="pie-enlaces">
+                        <li><a href="#inicio">Portada</a></li>
+                        <li><a href="#coleccion">Colección de invierno</a></li>
+                        <li><a href="#manifiesto">Manifiesto</a></li>
+                        <li><a href="#boletin">Boletín</a></li>
+                    </ul>
+                </div>
+
+                <div class="pie-bloque">
+                    <h3 class="pie-titulo">Taller</h3>
+                    <p>Tiradas cortas de invierno en lino, lana batida, algodón crudo y paño.</p>
+                </div>
+            </div>
+
+            <div class="pie-colofon">
+                <span>Plantilla de demostración</span>
+                <span>Todos los derechos reservados</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>

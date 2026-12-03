@@ -1,0 +1,340 @@
+/* ==========================================================================
+   Componentes: Portada, Botones, Láminas de producto, Manifiesto y Boletín
+   ========================================================================== */
+
+/* Portada (frontispicio con eje de lanza) */
+.portada {
+    position: relative;
+    text-align: center;
+    padding: clamp(3.5rem, 8vw, 6.5rem) var(--espacio-sm) clamp(3rem, 6vw, 4.5rem);
+    max-width: 960px;
+    margin-inline: auto;
+    border: 1px solid var(--filete-suave);
+    background: radial-gradient(ellipse at 50% 50%, rgba(63, 7, 9, 0.5), rgba(38, 4, 5, 0.25));
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        var(--pergamino),
+        rgba(240, 220, 191, 0.35) 75%,
+        transparent
+    );
+    z-index: 0;
+}
+
+.portada::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0.35rem;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-bottom: 28px solid var(--pergamino);
+    border-top: 0;
+    z-index: 0;
+}
+
+.portada-contenido {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espacio-md);
+}
+
+.portada h1 {
+    font-family: var(--gotica);
+    font-weight: 700;
+    font-size: clamp(4.4rem, 16vw, 11.5rem);
+    line-height: 0.92;
+    margin: 0.5rem 0 0;
+    color: var(--pergamino);
+    text-shadow: 3px 3px 0 var(--tinta), 6px 6px 0 rgba(22, 11, 9, 0.45);
+    background: radial-gradient(closest-side, var(--borgona) 62%, transparent 100%);
+    padding: 0.1em 0.3em;
+}
+
+.portada-lema {
+    font-style: italic;
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    max-width: 36ch;
+    margin: 0;
+    background: var(--granate-profundo);
+    padding: 0.55rem 1.35rem;
+    border: 1px solid var(--filete-medio);
+    box-shadow: 0 0 0 4px rgba(38, 4, 5, 0.65);
+}
+
+.portada-acciones {
+    margin-top: var(--espacio-xs);
+    padding-top: var(--espacio-xs);
+}
+
+/* Botón estilo sello de imprenta */
+.boton {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.2;
+    color: var(--tinta);
+    background: var(--pergamino);
+    padding: 0.8rem 2.2rem;
+    text-decoration: none;
+    border: 2px solid var(--tinta);
+    box-shadow: 0 0 0 3px var(--pergamino), 6px 6px 0 3px var(--tinta);
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+    transform: translate(-2px, -2px);
+    background: #f7ead5;
+    outline: none;
+}
+
+/* Rejilla y láminas de colección */
+.rejilla-coleccion {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.25rem;
+}
+
+.lamina {
+    background: var(--pergamino);
+    color: var(--tinta);
+    border: 2px solid var(--tinta);
+    outline: 1px solid var(--filete-fuerte);
+    outline-offset: 5px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, outline-color 0.2s ease;
+}
+
+.lamina:hover,
+.lamina:focus-within {
+    transform: translateY(-5px);
+    outline-color: #ffffff;
+}
+
+.lamina-enlace {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0.8rem;
+}
+
+.lamina-enlace:focus-visible {
+    outline: 2px solid var(--sangre);
+    outline-offset: -4px;
+}
+
+.lamina-ilustracion {
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--tinta);
+    background:
+        repeating-linear-gradient(135deg, rgba(22, 11, 9, 0.13) 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 50% 30%, #f7e8cf, #c9a77f);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.lamina-ilustracion img {
+    width: 68%;
+    height: auto;
+    display: block;
+}
+
+.lamina-cuerpo {
+    padding-top: 0.95rem;
+    padding-bottom: 0.75rem;
+    flex: 1;
+}
+
+.lamina-cuerpo h3 {
+    font-family: var(--gotica);
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    line-height: 1.15;
+}
+
+.lamina-material {
+    margin: 0;
+    font-style: italic;
+    font-size: 1.02rem;
+    color: #3a241c;
+}
+
+.lamina-pie {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--filete-tinta);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--espacio-xs);
+    font-size: 0.98rem;
+}
+
+.lamina-corte {
+    font-style: italic;
+    color: #4a3126;
+}
+
+.lamina-precio {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--tinta);
+}
+
+/* Pliego editorial del Manifiesto (dos columnas separadas por filete) */
+.pliego-manifiesto {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.65fr);
+    gap: var(--espacio-lg);
+    align-items: start;
+}
+
+.manifiesto-lateral {
+    padding-right: var(--espacio-md);
+    border-right: 1px solid var(--filete-medio);
+}
+
+.manifiesto-lateral h2 {
+    font-family: var(--gotica);
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 var(--espacio-xs);
+}
+
+.manifiesto-nota {
+    margin: 0;
+    font-style: italic;
+    color: rgba(240, 220, 191, 0.8);
+}
+
+.manifiesto-cita {
+    margin: 0;
+    max-width: var(--ancho-lectura);
+    font-size: clamp(1.28rem, 2.6vw, 1.68rem);
+    font-style: italic;
+    line-height: 1.68;
+}
+
+.manifiesto-cita::first-letter {
+    font-family: var(--gotica);
+    font-style: normal;
+    font-size: 3.4em;
+    float: left;
+    line-height: 0.82;
+    padding: 0.06em 0.14em 0 0;
+    color: var(--pergamino);
+}
+
+/* Cédula del Boletín (recuadro independiente y ordenado) */
+.cedula-boletin {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 3.25rem);
+    background: rgba(38, 4, 5, 0.82);
+    border: 1px solid var(--filete-fuerte);
+    outline: 1px solid var(--filete-suave);
+    outline-offset: 6px;
+    text-align: center;
+}
+
+.cedula-boletin h2 {
+    font-family: var(--gotica);
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    margin: 0 0 0.4rem;
+    line-height: 1.1;
+}
+
+.cedula-descripcion {
+    margin: 0 auto var(--espacio-md);
+    max-width: 42ch;
+    font-style: italic;
+    color: rgba(240, 220, 191, 0.88);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--filete-suave);
+}
+
+.formulario-boletin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.campo-correo {
+    font: inherit;
+    padding: 0.78rem 1.1rem;
+    min-width: min(100%, 320px);
+    flex: 1 1 260px;
+    max-width: 380px;
+    background: var(--granate);
+    color: var(--pergamino);
+    border: 1px solid var(--filete-fuerte);
+}
+
+.campo-correo::placeholder {
+    color: rgba(240, 220, 191, 0.58);
+}
+
+.campo-correo:focus-visible {
+    outline: 2px solid var(--pergamino);
+    outline-offset: 3px;
+}
+
+.estado-boletin {
+    margin: var(--espacio-sm) 0 0;
+    min-height: 1.6em;
+    font-style: italic;
+    color: var(--pergamino);
+}
+
+.estado-boletin:empty {
+    display: none;
+}
+
+/* Adaptación responsiva de componentes */
+@media (max-width: 1024px) {
+    .rejilla-coleccion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .pliego-manifiesto {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-md);
+    }
+
+    .manifiesto-lateral {
+        padding-right: 0;
+        padding-bottom: var(--espacio-sm);
+        border-right: 0;
+        border-bottom: 1px solid var(--filete-medio);
+    }
+}
+
+@media (max-width: 540px) {
+    .rejilla-coleccion {
+        grid-template-columns: 1fr;
+    }
+}
