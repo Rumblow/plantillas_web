@@ -1,6 +1,6 @@
 # Plantillas Web (`plantillas_web`)
 
-Colección de **tres plantillas web de autor** construidas exclusivamente con estándares nativos (**HTML5, CSS3 moderno y JavaScript Vanilla**), sin frameworks, empaquetadores ni dependencias de imágenes externas. Cada proyecto explora una dirección de arte radicalmente distinta —desde la caligrafía ceremonial gótico-japonesa hasta el brutalismo arquitectónico y la escenografía teatral interactiva— manteniendo código limpio, ligero y fácil de personalizar.
+Colección de **tres plantillas web de autor** construidas exclusivamente con estándares nativos (**HTML5, CSS3 moderno y JavaScript Vanilla**), sin frameworks, empaquetadores ni dependencias de imágenes externas. Cada proyecto explora una dirección de arte radicalmente distinta —desde el santuario multipropósito gótico-japonés con laca *seigaiha* hasta el brutalismo arquitectónico y la escenografía teatral interactiva— manteniendo código limpio, ligero y fácil de personalizar.
 
 ---
 
@@ -8,7 +8,7 @@ Colección de **tres plantillas web de autor** construidas exclusivamente con es
 
 | Plantilla | Carpeta | Arquitectura | Dirección estética | Uso recomendado | Documentación |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Kuroboshi · 黒星** | [`kuroboshi/`](./kuroboshi/) | Archivo único (`1 HTML`) | Fusión gótico-japonesa en negro puro, marfil y lacado bermellón | Presentaciones conceptuales, narrativa visual, teasers de marca o proyectos editoriales | [README](./kuroboshi/README.md) · [DESIGN](./kuroboshi/DESIGN.md) |
+| **Kuroboshi · 黒星** | [`kuroboshi/`](./kuroboshi/) | Modular (`2 HTML`, `5 CSS`, `5 JS`) | Fusión gótico-japonesa con cartelas lacadas *Seigaiha*, negro puro, marfil y bermellón | Plantilla multipropósito: estudios creativos, marcas de autor, portafolios, dossieres editoriales y portal de clientes | [README](./kuroboshi/README.md) · [DESIGN](./kuroboshi/DESIGN.md) · [CHANGELOG](./kuroboshi/CHANGELOG.md) |
 | **MONOLITO** | [`MONOLITO/`](./MONOLITO/) | Archivo único (`1 HTML`) | Brutalismo arquitectónico monocromático con cortes poligonales | Estudios de arquitectura, diseño industrial, escenografía y agencias de identidad | [README](./MONOLITO/README.md) · [DESIGN](./MONOLITO/DESIGN.md) |
 | **Portafolio** | [`portafolio/`](./portafolio/) | Modular (`2 HTML`, `9 CSS`, `6 JS`) | Función de teatro en cuatro actos con arco giratorio e iluminación de sala | Portafolios de arte/diseño, galerías curatoriales y plataformas creativas con acceso de usuarios | [README](./portafolio/README.md) · [DESIGN](./portafolio/DESIGN.md) · [CHANGELOG](./portafolio/CHANGELOG.md) |
 
@@ -24,9 +24,23 @@ plantillas_web/
 ├── DESIGN.md                                   # Visión comparativa y principios de diseño compartidos
 │
 ├── kuroboshi/
-│   ├── Kuroboshi · 黒星.html                   # Plantilla interactiva horizontal de 4 paneles
-│   ├── README.md                               # Explicación técnica y guía de edición
-│   └── DESIGN.md                               # Sistema de diseño gótico-japonés
+│   ├── index.html                              # Escena principal en 4 estancias, velo ritual y salas modales
+│   ├── umbral.html                             # Portal ceremonial de encargos/contacto y acceso privado
+│   ├── CHANGELOG.md                            # Historial de cambios (v2.0.0)
+│   ├── README.md                               # Arquitectura modular y explicación archivo por archivo
+│   ├── DESIGN.md                               # Sistema de diseño gótico-japonés y cartelas Seigaiha
+│   ├── css/                                    # 5 hojas de estilo modulares
+│   │   ├── base.css
+│   │   ├── patrones.css
+│   │   ├── estrella.css
+│   │   ├── estancias.css
+│   │   └── umbral.css
+│   └── js/                                     # 5 scripts bajo el namespace window.Kuroboshi
+│       ├── datos.js
+│       ├── linterna.js
+│       ├── main.js
+│       ├── estancias.js
+│       └── umbral.js
 │
 ├── MONOLITO/
 │   ├── MONOLITO — Plantilla brutalista.html    # Landing page brutalista con escena paramétrica
@@ -63,7 +77,7 @@ plantillas_web/
 ## Resumen de cada proyecto
 
 ### 1. [Kuroboshi · 黒星](./kuroboshi/README.md)
-Experiencia contemplativa sin scroll vertical dividida en cuatro capítulos (*Inicio*, *Noche*, *Sombra*, *Umbral*). Una estrella roja SVG permanece fija en el centro óptico de la pantalla y gira sobre su eje horizontal (`scaleX`) en sincronía con el desplazamiento lateral de los paneles (`400vw`). Soporta clic, índice inferior con patrón japonés *seigaiha*, teclado, rueda/trackpad y gestos táctiles.
+Plantilla multipropósito articulada en cuatro estancias horizontales (*Inicio*, *Noche*, *Sombra*, *Umbral*) con rutas hash y todo su contenido centralizado en `js/datos.js`. Una estrella roja SVG grabada con ondas *seigaiha* y rodeada por un anillo astrolábico gira sobre su eje horizontal (`scaleX`) al cambiar de estancia, mientras el cursor revela a contraluz el mismo grabado en el fondo negro. Cada estancia despliega una sala interior enmarcada en **cartelas lacadas** (*Manifiesto y pilares*, *Catálogo de obras con vista de detalle*, *Tablillas Tanzaku de disciplinas* y *Portal*), complementadas por la página dedicada `umbral.html` para encargos/mensajes y acceso privado.
 
 ### 2. [MONOLITO](./MONOLITO/README.md)
 Página *one-page* de estética brutalista con apertura escénica de telones, siete columnas de hormigón configurables mediante variables CSS en línea (`--h`, `--t`, `--d`, `--c1`, `--c2`), foco radial interactivo al puntero, sección de manifiesto, cuadrícula de proyectos con planos oblicuos animados (`clip-path`) y llamada a la acción de alto contraste.

@@ -1,0 +1,300 @@
+/* ==========================================================
+   umbral.css — página ceremonial Umbral (Contacto / Encargos
+   y Acceso privado) enmarcada en Cartela Lacada Seigaiha
+   ========================================================== */
+
+body.pagina-umbral {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.umbral-main {
+  position: relative;
+  z-index: 4;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: calc(88px + env(safe-area-inset-top, 0px)) 5vw calc(48px + env(safe-area-inset-bottom, 0px));
+}
+
+.umbral-contenedor {
+  width: min(640px, 94vw);
+  padding: 2.2rem clamp(1.3rem, 5vw, 2.8rem) 2.4rem;
+}
+
+.umbral-emblema {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.umbral-emblema .hanko {
+  transform: none;
+  margin-bottom: .9rem;
+  background: var(--red);
+  color: var(--ink);
+}
+
+.umbral-emblema h1 {
+  font-family: var(--gothic);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.05;
+}
+
+.umbral-emblema p {
+  font-family: var(--jp);
+  font-size: .92rem;
+  color: var(--dim);
+  margin-top: .35rem;
+}
+
+/* ---------- Conmutador de pestañas ---------- */
+.umbral-tabs {
+  display: flex;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.8rem;
+  background: rgba(0, 0, 0, .5);
+}
+
+.umbral-tabs button {
+  flex: 1;
+  background: none;
+  border: 0;
+  padding: .8rem .6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-size: .64rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color .4s ease, background .4s ease;
+}
+
+.umbral-tabs button + button {
+  border-left: 1px solid var(--line);
+}
+
+.umbral-tabs button .kj-tab {
+  font-family: var(--jp);
+  font-size: 1rem;
+  letter-spacing: 0;
+  padding: .15rem .4rem;
+  border: 1px solid var(--line);
+  transition: background .4s ease, border-color .4s ease, color .4s ease;
+}
+
+.umbral-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  background: rgba(200, 16, 28, .1);
+}
+
+.umbral-tabs button[aria-selected="true"] .kj-tab {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--ink);
+}
+
+/* ---------- Formularios ---------- */
+.umbral-vista[hidden] {
+  display: none;
+}
+
+.propositos {
+  border: 0;
+  padding: 0;
+  margin-bottom: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+}
+
+.proposito {
+  position: relative;
+  cursor: pointer;
+}
+
+.proposito input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.proposito span {
+  display: block;
+  height: 100%;
+  padding: .75rem .65rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, .45);
+  transition: border-color .35s ease, background .35s ease;
+}
+
+.proposito b {
+  display: block;
+  font-family: var(--jp);
+  font-size: 1.05rem;
+  color: var(--red);
+  margin-bottom: .2rem;
+}
+
+.proposito small {
+  display: block;
+  font-size: .58rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.proposito input:checked + span {
+  border-color: var(--red);
+  background:
+    var(--seigaiha-ondas-intensas) 0 0 / var(--seigaiha-size),
+    rgba(200, 16, 28, .18);
+}
+
+.proposito input:focus-visible + span {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.campo-grupo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.campo {
+  margin-bottom: 1.25rem;
+}
+
+.campo label {
+  display: block;
+  font-size: .6rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: .45rem;
+}
+
+.campo-control {
+  position: relative;
+}
+
+.campo-control input,
+.campo-control textarea {
+  width: 100%;
+  background: rgba(0, 0, 0, .55);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--red);
+  padding: .68rem .85rem;
+  font-family: var(--jp);
+  font-size: .95rem;
+  color: var(--ink);
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+
+.campo-control textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.campo-control input[data-con-ver="true"] {
+  padding-right: 5.2rem;
+}
+
+.campo-control input:focus,
+.campo-control textarea:focus {
+  outline: none;
+  border-color: var(--line-strong);
+  border-left-color: var(--red);
+  box-shadow: 0 0 20px rgba(200, 16, 28, .18);
+}
+
+.btn-ver {
+  position: absolute;
+  right: .6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: var(--dim);
+  font-size: .58rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-ver:hover {
+  color: var(--ink);
+}
+
+/* Estados de validación (ámbar, nunca rojo de marca) */
+.campo-error {
+  display: none;
+  margin-top: .35rem;
+  font-family: var(--jp);
+  font-size: .82rem;
+  color: var(--amber);
+}
+
+.campo.invalido .campo-error:not(:empty) {
+  display: block;
+}
+
+.campo.invalido .campo-control input,
+.campo.invalido .campo-control textarea {
+  border-color: var(--amber);
+}
+
+.estado-envio {
+  margin: 1rem 0;
+  padding: .75rem 1rem;
+  border-left: 3px solid var(--jade);
+  background: rgba(120, 184, 146, .12);
+  font-family: var(--jp);
+  font-size: .9rem;
+  color: var(--jade);
+}
+
+.umbral-aux {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -.3rem 0 1.2rem;
+  font-family: var(--jp);
+  font-size: .84rem;
+}
+
+.enlace-sutil {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.enlace-sutil:hover {
+  color: var(--ink);
+}
+
+.btn-enviar {
+  width: 100%;
+  justify-content: center;
+  padding: .85rem 1.4rem;
+  font-size: .7rem;
+}
+
+@media (max-width: 640px) {
+  .propositos,
+  .campo-grupo {
+    grid-template-columns: 1fr;
+  }
+}

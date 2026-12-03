@@ -1,57 +1,68 @@
-# Kuroboshi · 黒星
+# Kuroboshi · 黒星 — Plantilla Multipropósito
 
-Plantilla web interactiva de archivo único (*single-file*) que presenta una narrativa visual en cuatro paneles horizontales bajo una estética de fusión **japonesa tradicional y gótica europea**. Su nombre, **黒星 (*Kuroboshi*)**, significa literalmente *«estrella negra»*.
-
-## Archivos de la carpeta
-
-| Archivo | Descripción |
-| :--- | :--- |
-| [`Kuroboshi · 黒星.html`](./Kuroboshi%20%C2%B7%20%E9%BB%92%E6%98%9F.html) | Documento HTML autocontenido con estructura semántica, hojas de estilo CSS3 y motor de navegación en JavaScript vanilla. |
-| [`DESIGN.md`](./DESIGN.md) | Especificación del sistema de diseño, dirección de arte, tipografía, color y coreografía de movimiento. |
+Plantilla web modular de estética **gótico-japonesa** concebida para adaptarse a estudios creativos, marcas de autor, portafolios curatoriales, proyectos editoriales o lanzamientos de producto. Su nombre, **黒星 (*Kuroboshi*)**, significa *«estrella negra»*, y articula la experiencia en **cuatro estancias horizontales** con salas interiores desplegables y un portal dedicado de contacto y acceso (**El Umbral**), unificados por un sistema propio de **cartelas lacadas con textura _seigaiha_ (青海波)**.
 
 ---
 
-## Cómo funciona el archivo (`Kuroboshi · 黒星.html`)
+## Estructura de archivos
 
-Todo el proyecto reside en un único archivo de ~123 líneas sin dependencias externas de JavaScript ni imágenes rasterizadas:
-
-### 1. Estructura DOM
-- **`<header>`**: Barra fija superior con la identidad de marca (`Kuroboshi 黒星`) a la izquierda y el contador de sección (`01 / 04`) a la derecha.
-- **`.track` (`#track`)**: Pista horizontal fija de `400vw` (`4 × 100vw`) que contiene las cuatro secciones `<section class="panel">` generadas dinámicamente. Alterna las clases `.r` (texto a la derecha, kanji a la izquierda) y `.l` (texto a la izquierda, kanji a la derecha).
-- **`.star` (`#star`)**: Estrella roja de cinco puntas en `<svg>` posicionada de forma fija en el centro de la pantalla. Actúa como eje visual y botón para avanzar de sección.
-- **`.ttl` (`#ttl`)**: Capa tipográfica superpuesta sobre la estrella central que muestra el kanji principal (`#k`), el título gótico (`#t`) y el subtítulo en versales (`#s`).
-- **`<nav class="banner">`**: Índice fijo inferior inspirado en cartelería japonesa, con botones numerados por kanji (`#idx`) y una barra de progreso animada (`#bar`).
-
-### 2. Modelo de datos (`const T`)
-Las cuatro escenas se definen en un arreglo de objetos en JavaScript (líneas 80–85), desde el cual se renderizan automáticamente tanto los paneles como la barra de navegación:
-
-| Índice | Kanji (`b`) | Etiqueta (`l`) | Título (`t`) | Subtítulo (`s`) | Frase vertical (`jp`) |
-| :---: | :---: | :--- | :--- | :--- | :--- |
-| `0` | 序 | Inicio | Kuroboshi | La estrella negra | 夜のはじまり |
-| `1` | 夜 | Noche | Noche | Yoru · El silencio | 静かなる夜 |
-| `2` | 影 | Sombra | Sombra | Kage · Lo oculto | 影の美学 |
-| `3` | 門 | Umbral | Umbral | Mon · La puerta | 扉をひらく |
-
-### 3. Lógica de navegación y animación
-- **Función `go(i)`**: Bloquea entradas concurrentes mediante la bandera `busy` durante `DUR = 1500ms`. Desplaza `.track` con `translateX(-idx * 100vw)` mientras ejecuta un bucle `requestAnimationFrame` con interpolación cúbica (`ease`) que aplica `scaleX(|cos(π · e)|)` sobre la estrella y el título. Justo a mitad del giro (`t >= 0.5`, cuando la estrella está de canto), actualiza los textos con `setTitle(idx)`.
-- **Métodos de entrada soportados**:
-  - **Clic en la estrella central**: Avanza en bucle continuo (`0 → 1 → 2 → 3 → 0`).
-  - **Índice inferior (`#idx`)**: Salto directo a cualquier capítulo, actualizando `aria-current`.
-  - **Teclado**: `ArrowRight` / `ArrowDown` para avanzar; `ArrowLeft` / `ArrowUp` para retroceder.
-  - **Rueda o trackpad (`wheel`)**: Detecta el eje dominante (`deltaX` o `deltaY`) con umbral mínimo de `20` y enfriamiento (*cooldown*) de `450ms` tras cada transición para evitar saltos múltiples.
-  - **Pantallas táctiles (`touchstart` / `touchend`)**: Deslizamiento horizontal o vertical con umbral de `50px`.
-- **Cálculo responsivo (`layout()`)**: Ajusta dinámicamente la posición vertical de la estrella (`50%` en escritorio, `40%` en pantallas `≤ 820px`) y alinea el título al centro óptico del polígono (`top + 0.043 * size`).
+```text
+kuroboshi/
+├── index.html          # Escena principal en 4 estancias, velo ritual y salas desplegables
+├── umbral.html         # Portal ceremonial de contacto/encargos y acceso privado
+├── CHANGELOG.md        # Registro de evolución hacia la versión multipropósito (v2.0.0)
+├── DESIGN.md           # Sistema de diseño, cartelas lacadas Seigaiha y dirección de arte
+├── css/
+│   ├── base.css        # Tokens cromáticos/tipográficos, cabecera fija y accesibilidad base
+│   ├── patrones.css    # Textura Seigaiha, clase .lacado, tarjetas, linterna y sellos Hanko
+│   ├── estrella.css    # Estrella grabada, anillo astrolábico, título central y velo inicial
+│   ├── estancias.css   # Pista horizontal, banner con parallax y salas modales interiores
+│   └── umbral.css      # Maquetación y estados de formulario para umbral.html
+└── js/
+    ├── datos.js        # Fuente única editable: estancias, manifiesto, obras, disciplinas y portal
+    ├── linterna.js     # Revelado suave a contraluz del patrón Seigaiha bajo el ratón
+    ├── main.js         # Navegación multi-entrada, giro scaleX(cos), hashes URL e inertness
+    ├── estancias.js    # Controlador de salas desplegables y vista detallada de piezas
+    └── umbral.js       # Pestañas Encargo/Acceso, visibilidad de clave y validación accesible
+```
 
 ---
 
-## Uso y personalización
+## Explicación detallada de cada archivo
 
-1. **Vista previa**: Abre [`Kuroboshi · 黒星.html`](./Kuroboshi%20%C2%B7%20%E9%BB%92%E6%98%9F.html) directamente en cualquier navegador moderno (requiere conexión a internet únicamente para cargar *Google Fonts*; cuenta con fuentes de respaldo locales).
-2. **Editar textos y capítulos**: Modifica los objetos del arreglo `const T` al final del archivo:
-   - `b`: Carácter corto para el índice, el kanji lateral y el sello *hanko*.
-   - `l`: Nombre de la pestaña en la barra inferior.
-   - `k`, `t`, `s`: Kanji, título principal y subtítulo mostrados sobre la estrella.
-   - `jp`: Subtítulo japonés en escritura vertical.
-   - `p`: Párrafo descriptivo del panel.
-3. **Añadir o quitar secciones**: Si cambias la cantidad de elementos en `T` (por ejemplo, a 5 paneles), actualiza el ancho de `.track` en el CSS de `width: 400vw` a `500vw` (`N * 100vw`).
-4. **Ajustar colores y fuentes**: Edita las variables CSS en `:root` (`--bg`, `--ink`, `--dim`, `--red`, `--gothic`, `--serif`, `--jp`).
+### Páginas HTML
+- **[`index.html`](./index.html)**: Escena principal sin scroll vertical nativo (`body.escena-fija`). Incluye el velo ceremonial de entrada (`#velo-entrada`, con degradación automática en `<noscript>` o al entrar mediante un hash directo), la linterna de fondo (`#linterna`), la cabecera con contador y enlace al Umbral, la pista `#track` de `400vw`, el anillo astrolábico `#orbit`, la estrella central `#star` con grabado interior `<pattern id="svg-seigaiha">`, el índice inferior `#banner` y el diálogo modal `#estancia-overlay` donde se despliega el contenido profundo de cada sala.
+- **[`umbral.html`](./umbral.html)**: Página hermana dedicada a conversión e interacción directa. Enmarcada en una gran cartela `.lacado`, ofrece un conmutador accesible (`role="tablist"`) entre **Encargo / Mensaje** (con selector de propósito *Proyecto / Dirección / Alianza*) y **Acceso privado** (`umbral.html#acceso`), más retorno directo a `index.html#umbral`.
+
+### Hojas de estilo (`css/`)
+- **[`css/base.css`](./css/base.css)**: Declara la paleta (`--bg`, `--ink`, `--text`, `--dim`, `--red`, `--amber`, `--jade`), las pilas tipográficas (`UnifrakturCook`, `Cinzel`, `Shippori Mincho`), la escala maestra `--sz`, la cabecera fija `.site-header` y el soporte global de `prefers-reduced-motion`.
+- **[`css/patrones.css`](./css/patrones.css)**: Define el lenguaje material reutilizable de la plantilla:
+  - Variables `--seigaiha-ondas` y `--seigaiha-ondas-intensas` dibujadas con gradientes radiales puros.
+  - Clase **`.lacado`** (fondo negro translúcido con ondas *seigaiha*, cantos laterales bermellón de `3px` y doble filete marfil superior e inferior) y su variante **`.tarjeta-lacada`**.
+  - Capa **`.linterna`** que mantiene el fondo en `#000` absoluto pero revela a contraluz el grabado *seigaiha* en un radio de `300px` alrededor del cursor mediante `mask-image`.
+  - Sellos interactivos **`.hanko`** y botones **`.btn-ceremonial`**.
+- **[`css/estrella.css`](./css/estrella.css)**: Posiciona y estiliza el anillo exterior `.orbit` (que gira `90°` por estancia), el pentagrama `.star` con textura interior *seigaiha* y filete heráldico interno, el título `.ttl` centrado ópticamente y la cartela del velo de entrada.
+- **[`css/estancias.css`](./css/estancias.css)**: Maqueta la pista `.track`, la alternancia en espejo `.panel.r` / `.panel.l`, el `.banner` inferior con desplazamiento parallax de ondas (`--seigaiha-pos`) y ancho protegido contra recortes de texto (`min-width: 0` + `clamp()`), además de las cuatro vistas del modal `#estancia-overlay` (*Manifiesto*, *Catálogo + Detalle de obra*, *Tablillas Tanzaku* y *Portal*).
+- **[`css/umbral.css`](./css/umbral.css)**: Estiliza las pestañas, selectores de propósito con fondo *seigaiha* al activarse, campos con borde bermellón lateral y mensajes semánticos en ámbar (`--amber`) y verde jade (`--jade`).
+
+### Módulos JavaScript (`js/`)
+Todos los scripts operan bajo el espacio de nombres global `window.Kuroboshi` sin requerir bundlers ni servidores especiales:
+- **[`js/datos.js`](./js/datos.js)**: Único archivo que necesitas editar para personalizar toda la plantilla. Contiene `K.estancias`, `K.manifiesto` (cita, introducción y 3 pilares), `K.obras` (catálogo con soporte de imágenes reales o 4 artes generativos CSS), `K.disciplinas` (4 tablillas interactivas) y `K.portal` (canales directos).
+- **[`js/linterna.js`](./js/linterna.js)**: Interpola suavemente (`lerp 0.14`) la posición del ratón en `requestAnimationFrame` para desplazar la máscara de `.linterna`, deteniéndose automáticamente cuando el puntero reposa.
+- **[`js/main.js`](./js/main.js)**: Renderiza `#track` e `#idx`, gestiona el velo inicial, sincroniza la URL con hashes (`#inicio`, `#noche`, `#sombra`, `#umbral`), coordina el abatimiento horizontal `scaleX(|cos(π·e)|)` de la estrella con la traslación de `1.5s`, rota `#orbit` y marca como `inert` las 3 estancias fuera de pantalla.
+- **[`js/estancias.js`](./js/estancias.js)**: Abre y cierra el modal `#estancia-overlay` al pulsar el botón ceremonial o el sello `.hanko` de cualquier estancia, bloquea el fondo con `inert`, restaura el foco al cerrar, permite cambiar de estancia sin salir del modal y gestiona tanto la inspección detallada de obras (con navegación Anterior/Siguiente y teclado) como la selección de tablillas *tanzaku*.
+- **[`js/umbral.js`](./js/umbral.js)**: Controla la conmutación de pestañas en `umbral.html` (incluyendo soporte para `#acceso`), el botón *Mostrar/Ocultar* en contraseñas, la recuperación simulada de llave y la validación en vivo y al enviar con atributos ARIA (`aria-invalid`, `aria-describedby`, `role="alert"`).
+
+---
+
+## Guía rápida de personalización
+
+1. **Adaptar textos, obras y servicios a tu proyecto**:
+   Edita [`js/datos.js`](./js/datos.js):
+   - En `K.obras`, añade una ruta en `imagen` (ej. `"img/pieza-01.jpg"`) para usar fotografías propias o déjala vacía (`""`) para emplear las composiciones generativas `.obra-arte--1`…`4`. Si defines `enlace`, aparecerá automáticamente el botón **«Visitar proyecto ↗»**.
+   - En `K.disciplinas`, define tus servicios, capítulos, miembros de equipo o fases de trabajo.
+   - En `K.portal.canales`, actualiza tu correo, ubicación y disponibilidad.
+2. **Reutilizar la textura _Seigaiha_ en nuevos bloques**:
+   Añade la clase `lacado` a cualquier contenedor principal para dotarlo automáticamente del fondo de ondas *seigaiha*, cantos laterales bermellón de `3px` y doble filete marfil, o `tarjeta-lacada` para tarjetas secundarias.
+3. **Conectar formularios reales**:
+   En [`js/umbral.js`](./js/umbral.js), sustituye la confirmación local dentro de los eventos `submit` de `formEncargo` y `formAcceso` por tu llamada `fetch()` o endpoint de backend.

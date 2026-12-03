@@ -1,68 +1,72 @@
-# Sistema de Diseño — Kuroboshi · 黒星
+# Sistema de Diseño — Kuroboshi · 黒星 (v2.0)
 
 ## 1. Concepto y dirección de arte
 
-**Kuroboshi** construye una atmósfera ceremonial y silenciosa basada en el contraste absoluto entre la oscuridad total y el lacado bermellón japonés (*urushi*), cruzando dos tradiciones gráficas:
+**Kuroboshi** construye un santuario digital multipropósito basado en el contraste entre la oscuridad absoluta y la artesanía de la laca japonesa (*urushi*), tendiendo un puente entre dos lenguajes formales:
 
-- **Estética tradicional japonesa**: Caligrafía vertical (*tategaki* mediante `writing-mode: vertical-rl`), sellos personales de cinabrio (*hanko* ligeramente inclinados a `-4deg`), proporción contemplativa del vacío (*ma*) y un motivo geométrico de ondas *seigaiha* dibujado íntegramente con gradientes radiales CSS en la barra inferior.
-- **Solemnidad gótica y lapidaria europea**: Titulares en textura gótica (*blackletter*) combinados con mayúsculas romanas espaciadas de carácter epigráfico.
-
-El resultado es una pieza editorial contemplativa donde una **estrella roja central** permanece anclada como punto cardinal mientras el mundo se desliza lateralmente detrás de ella.
+- **Tradición gráfica japonesa**: Motivo geométrico de ondas **_seigaiha_ (青海波)** generado con gradientes radiales, caligrafía vertical (*tategaki* con `writing-mode: vertical-rl`), sellos de cinabrio (*hanko*), tablillas de oficio (*tanzaku*) y puertas corredizas interiores (*fusuma*).
+- **Solemnidad gótica y astronómica europea**: Titulares en letra gótica (*blackletter*), versales epigráficas de amplio interletrado y un anillo astrolábico que enmarca el pentagrama central.
 
 ---
 
-## 2. Paleta de color
+## 2. El sistema de «Cartelas Lacadas» y textura _Seigaiha_
 
-El esquema fuerza modo oscuro nativo (`color-scheme: dark`) con cinco tokens esenciales definidos en `:root`:
+El rasgo material distintivo de Kuroboshi —nacido en el banner de navegación y expandido a toda la arquitectura— es la **Cartela Lacada (`.lacado`)**, compuesta por cuatro capas simultáneas en CSS puro (`css/patrones.css`):
 
-| Token | Valor | Rol visual |
+1. **Grabado _Seigaiha_ (`--seigaiha-ondas`)**: Repetición modular cada `34px × 17px` de dos anillos concéntricos (`39%–42%` y `61%–64%`) en tinta marfil translúcida (`rgba(241, 234, 219, .065)`) sobre fondo negro velado (`rgba(5, 4, 4, .88)` con `backdrop-filter: blur(8px)`).
+2. **Cantos verticales bermellón**: Bordes laterales sólidos de `3px solid var(--red)` sin bordes superior ni inferior, evocando los remates lacados de un estuche o pergamino rígido.
+3. **Doble filete horizontal marfil**: Dos líneas exteriores proyectadas con `box-shadow` (`0 -1px 0 var(--line)` y `0 1px 0 var(--line)`) acompañadas por dos filetes interiores gemelos (`::before` a `top: 4px` y `::after` a `bottom: 4px`).
+4. **Aplicaciones coherentes en todo el sitio**:
+   - **Velo ritual de bienvenida (`#velo-entrada`)** y **Portal completo (`umbral.html`)**.
+   - **Banner inferior (`#banner`)**, donde las ondas se desplazan con *parallax* (`--seigaiha-pos: calc(var(--idx) * -28px) 0px`) al viajar entre estancias.
+   - **Salas desplegables (`#estancia-overlay`)** y subcomponentes **`.tarjeta-lacada`** (pilares del manifiesto, tarjetas de obras, tablillas *tanzaku* y selectores de propósito).
+   - **Linterna a contraluz (`.linterna`)**: El fondo general permanece en `#000000`, pero esconde un tapiz *seigaiha* a escala `48px × 24px` que solo se revela suavemente alrededor del puntero mediante `mask-image: radial-gradient(circle 300px ...)`.
+   - **Grabado interior de la Estrella (`#svg-seigaiha`)**: El SVG del pentagrama superpone un `<pattern>` de arcos concéntricos sobre el relleno rojo `#c8101c`, otorgándole textura de lacre tallado.
+
+---
+
+## 3. Paleta cromática y semántica
+
+El sistema fuerza esquema oscuro (`color-scheme: dark`) y separa estrictamente el rojo identitario de los estados de validación:
+
+| Token | Valor | Rol en el sistema |
 | :--- | :--- | :--- |
-| `--bg` | `#000000` | Negro absoluto de fondo; elimina bordes de contenedor y funde el lienzo con la pantalla. |
-| `--ink` | `#f1eadb` | Marfil cálido / papel *washi* envejecido para titulares, kanjis principales y estados activos. |
-| `--dim` | `#8a8378` | Gris piedra cálido para metadatos, numeración y pestañas inactivas. |
-| `--red` | `#c8101c` | Rojo bermellón / lacado japonés para la estrella central, sellos *hanko*, filetes divisores y acentos activos. |
-| `--line` | `rgba(241, 234, 219, 0.2)` | Trazos divisorios translúcidos de 1px en el índice y junto a la caligrafía vertical. |
-
-*(Color complementario de lectura en párrafos `.txt p`: `#b9b2a6`, un tono intermedio entre `--ink` y `--dim` para reducir el deslumbramiento sobre negro puro).*
+| `--bg` | `#000000` | Negro absoluto del lienzo principal; funde la escena con los márgenes de la pantalla. |
+| `--ink` | `#f1eadb` | Marfil cálido (*washi*) para titulares, kanjis principales, sellos activos y foco de teclado. |
+| `--text` | `#bfb8ab` | Tono piedra claro para lectura prolongada sin deslumbramiento sobre negro. |
+| `--dim` | `#8a8378` | Gris cálido apagado para contadores, metadatos y pestañas en reposo. |
+| `--red` | `#c8101c` | Bermellón *urushi* para la estrella, cantos lacados, sellos *hanko* y acentos activos. |
+| `--line` / `--line-strong` | `rgba(241, 234, 219, .2 / .38)` | Filetes dobles, divisiones de celdas y contornos sutiles. |
+| `--amber` | `#d99b38` | **Ámbar dorado reservado para avisos y errores** en `umbral.html` (evita confundir un error con el bermellón de marca). |
+| `--jade` | `#78b892` | Verde jade sereno para mensajes de confirmación de envío y verificación de acceso. |
 
 ---
 
-## 3. Tipografía
-
-Se emplea una tríada tipográfica cargada desde Google Fonts con pilas de respaldo nativas:
+## 4. Sistema tipográfico
 
 1. **Display Gótico (`--gothic`)**: `"UnifrakturCook", "Old English Text MT", Georgia, serif`
-   - *Uso*: Logotipo en cabecera (`.brand`) y título central superpuesto a la estrella (`.ttl .t`). Aporta dramatismo heráldico y contraste orgánico frente a la geometría aguda del pentagrama.
+   - Reservado para el logotipo `Kuroboshi`, el título sobre la estrella, el velo inicial y los encabezados de cada sala modal.
 2. **Serif Epigráfica (`--serif`)**: `"Cinzel", "Trajan Pro", Georgia, serif`
-   - *Uso*: Fuente base del documento, contadores (`01 / 04`), subtítulos en mayúsculas y etiquetas del índice inferior, siempre con `letter-spacing` amplio (`.32em` a `.5em`).
+   - Articula toda la señalética en mayúsculas espaciadas (`.24em` a `.48em`): contadores, botones ceremoniales, pestañas, etiquetas de campo e índice inferior.
 3. **Mincho Japonesa (`--jp`)**: `"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif`
-   - *Uso*: Kanjis monumentales verticales (`.kj`), sellos `.hanko`, glifos del índice y párrafos narrativos en español (`.txt p` con interlineado aireado de `1.9`).
+   - Empleada tanto para los kanjis verticales monumentales (`.kj`), sellos `.hanko` y numeración tradicional (`壱`, `弐`, `参`, `肆`) como para los párrafos editoriales y descripciones de obras (`line-height: 1.85–1.9`).
 
 ---
 
-## 4. Composición espacial y geometría
+## 5. Geometría, movimiento y capas espaciales
 
-- **Escala paramétrica (`--sz`)**: Toda la composición central orbita en torno a `--sz: min(80vh, 56vw)` en escritorio (`min(56vh, 90vw)` en móvil). Tanto el tamaño del SVG como la escala tipográfica del título (`calc(var(--sz) * .078)`) derivan proporcionalmente de esta medida.
-- **Centro óptico del pentagrama**: Una estrella de cinco puntas no tiene su peso visual en el centro geométrico del cuadrado (`50% 50%`), sino ligeramente más abajo. Por ello, `.star` define `transform-origin: 50% 54.3%` y el script desplaza `.ttl` exactamente `+0.043 * size` hacia abajo para clavar el título en el corazón óptico de la figura.
-- **Equilibrio asimétrico alternante**:
-  - En los paneles impares (`.panel.r`), el kanji gigante vertical ancla el flanco izquierdo (`left: 6vw`) y el bloque narrativo se alinea a la derecha (`right: 5vw`).
-  - En los paneles pares (`.panel.l`), la composición se invierte en espejo (`right: 6vw` y `left: 5vw` con `text-align: right`), generando ritmo visual al recorrer la pista sin chocar nunca con la estrella central (`width: min(22rem, calc((100vw - var(--sz)) / 2 - 7vw))`).
-- **Ornamentación procedural CSS**:
-  - **Sello `.hanko`**: Cuadrado de `42×42px` con borde rojo de `2px` y rotación de `-4deg` que simula la impronta manual de un sello de lacre o madera.
-  - **Banner *Seigaiha***: El fondo de `<nav class="banner">` superpone múltiples `radial-gradient` repetidos cada `34px × 17px` con opacidad `0.06` para evocar ondas tradicionales japonesas sin recurrir a imágenes externas, enmarcado por bordes laterales rojos de `3px` y filetes horizontales dobles (`::before` y `::after`).
+- **Centro óptico exacto (`50% 54.3%`)**: En el `viewBox="0 -8.6 200 200"` del pentagrama, el circuncentro matemático `(100, 100)` cae al `54.3%` vertical. Tanto el eje de giro de `.star`, como el centro de `.orbit` y la altura de `.ttl` (`top + 0.043 * size`) se alinean a esa coordenada exacta.
+- **Doble coreografía al cambiar de estancia (`1.5s cubic-bezier(.65, 0, .25, 1)`)**:
+  1. La pista `.track` se traslada lateralmente `-idx * 100vw` y el `.banner` desliza sus ondas *seigaiha* en sentido opuesto.
+  2. El anillo `.orbit` rota `90°` hasta colocar un diamante cardinal en el cenit, mientras la estrella y su título se abaten sobre el eje X (`scaleX(|cos(π · ease(t))|)`) cambiando el texto justo en `t = 0.5`.
+- **Transición de profundidad al abrir una sala (`body.modal-abierto`)**: La estrella, el anillo y la pista lateral no desaparecen bruscamente, sino que reducen su opacidad (`0.12`–`0.16`) detrás del desenfoque de la cartela modal, manteniendo el sentido de lugar.
 
 ---
 
-## 5. Coreografía de movimiento e interacción
+## 6. Responsividad y accesibilidad
 
-- **Curva cinemática única**: Tanto el traslado horizontal de `.track` como la barra de progreso `.bar` comparten una transición pausada y ceremonial de `1.5s cubic-bezier(.65, 0, .25, 1)`.
-- **Giro de moneda / talismán en el eje X**: Al cambiar de capítulo, la estrella y su título realizan un abatimiento horizontal mediante `scaleX(|cos(π · ease(t))|)`. El texto cambia exactamente en el punto ciego (`t = 0.5`, cuando el ancho proyectado se reduce a `0.002`), logrando una metamorfosis limpia sin cortes abruptos.
-
----
-
-## 6. Adaptabilidad y dispositivos móviles
-
-En pantallas de `max-width: 820px` y dispositivos con *notch* (`viewport-fit=cover`):
-- Se respetan las áreas seguras mediante `env(safe-area-inset-top)` y `env(safe-area-inset-bottom)` en cabecera, bloques de texto e índice inferior.
-- La estrella sube al `40%` de la altura de la ventana para despejar la mitad inferior.
-- Se ocultan los elementos ornamentales secundarios (`.kj` vertical, sello `.hanko` y etiquetas de texto `.banner .l` en el índice, dejando únicamente los cuatro kanjis interactivos) y el párrafo narrativo se centra sobre el banner inferior para mantener legibilidad limpia sin scroll vertical.
+- **Prevención de recortes en el Banner**: Cada celda `<li>` aplica `min-width: 0` con tipografía e interletrado fluidos (`clamp()`), garantizando que etiquetas largas como `UMBRAL` nunca se trunquen en pantallas intermedias; por debajo de `820px` el índice se compacta automáticamente a sus cuatro sellos kanji.
+- **Gestión estricta de foco e `inert`**:
+  - Las 3 estancias fuera del *viewport* permanecen con `inert = true` para evitar saltos invisibles al tabular.
+  - Al abrir `#estancia-overlay`, la cabecera, la pista y el banner pasan a `inert = true`, el foco viaja al botón `Cerrar · 閉` y al salir regresa exactamente al botón o sello que abrió la sala.
+- **Rutas enlazables y degradación limpia**: Cada estancia sincroniza su hash (`#inicio`, `#noche`, `#sombra`, `#umbral`), soporta `prefers-reduced-motion: reduce` (omitiendo el velo inicial y reduciendo transiciones a cambios instantáneos) e incluye respaldo `<noscript>`.

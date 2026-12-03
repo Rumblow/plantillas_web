@@ -1,0 +1,186 @@
+/* ==========================================================
+   base.css — tokens, reinicio, cabecera y accesibilidad base
+   ========================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Paleta cromática */
+  --bg: #000000;
+  --surface: rgba(8, 7, 7, .86);
+  --ink: #f1eadb;
+  --text: #bfb8ab;
+  --dim: #8a8378;
+  --red: #c8101c;
+  --red-deep: #7a0911;
+  --red-soft: rgba(200, 16, 28, .18);
+  --amber: #d99b38;   /* estado de aviso/error: nunca el rojo identitario */
+  --jade: #78b892;    /* estado de confirmación */
+  --line: rgba(241, 234, 219, .2);
+  --line-strong: rgba(241, 234, 219, .38);
+
+  /* Tipografía */
+  --gothic: "UnifrakturCook", "Old English Text MT", Georgia, serif;
+  --serif: "Cinzel", "Trajan Pro", Georgia, serif;
+  --jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+  /* Geometría y movimiento */
+  --sz: min(78vh, 54vw);
+  --ease: cubic-bezier(.65, 0, .25, 1);
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.escena-fija {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Cabecera fija superior ---------- */
+.site-header {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 20px 5vw;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.brand {
+  font-family: var(--gothic);
+  font-size: 1.55rem;
+  text-decoration: none;
+  letter-spacing: .02em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.brand small {
+  font-family: var(--jp);
+  font-size: .8rem;
+  margin-left: .7em;
+  letter-spacing: .3em;
+  color: var(--red);
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.count {
+  font-size: .7rem;
+  letter-spacing: .38em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .42rem .9rem;
+  font-size: .64rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  background: rgba(0, 0, 0, .75);
+  border-left: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+  transition: background .4s ease, color .4s ease, box-shadow .4s ease;
+}
+
+.portal-link .kanji {
+  font-family: var(--jp);
+  font-size: .88rem;
+  letter-spacing: 0;
+  color: var(--red);
+  transition: color .4s ease;
+}
+
+.portal-link:hover,
+.portal-link:focus-visible {
+  background: rgba(200, 16, 28, .16);
+  box-shadow: inset 0 1px 0 var(--line-strong), inset 0 -1px 0 var(--line-strong);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --sz: min(52vh, 86vw);
+  }
+  .site-header {
+    padding: 16px 5vw;
+  }
+  .header-meta {
+    gap: .8rem;
+  }
+  .portal-link .label-txt {
+    display: none;
+  }
+  .portal-link {
+    padding: .38rem .65rem;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

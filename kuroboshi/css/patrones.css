@@ -1,0 +1,201 @@
+/* ==========================================================
+   patrones.css — sistema de textura Seigaiha, cartelas lacadas,
+   linterna de fondo a contraluz y sellos Hanko
+   ========================================================== */
+
+:root {
+  /* Motivo tradicional Seigaiha (ondas concéntricas sobre laca negra) */
+  --seigaiha-ondas: radial-gradient(
+    circle at 50% 100%,
+    transparent 0 38%,
+    rgba(241, 234, 219, .065) 39% 42%,
+    transparent 43% 60%,
+    rgba(241, 234, 219, .065) 61% 64%,
+    transparent 65%
+  );
+  --seigaiha-ondas-intensas: radial-gradient(
+    circle at 50% 100%,
+    transparent 0 38%,
+    rgba(241, 234, 219, .11) 39% 42%,
+    transparent 43% 60%,
+    rgba(241, 234, 219, .11) 61% 64%,
+    transparent 65%
+  );
+  --seigaiha-size: 34px 17px;
+}
+
+/* ---------- Linterna de fondo: revela Seigaiha a contraluz ---------- */
+.linterna {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .9s ease;
+  background:
+    radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgba(200, 16, 28, .08), transparent 70%),
+    var(--seigaiha-ondas-intensas) 0 0 / 48px 24px;
+  -webkit-mask-image: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 74%);
+  mask-image: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, .55) 45%, transparent 74%);
+}
+
+.linterna.activa {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .linterna {
+    display: none;
+  }
+}
+
+/* ---------- Cartela Lacada (.lacado) ----------
+   Reproduce exactamente la estética del banner original:
+   - Fondo negro translúcido con ondas Seigaiha
+   - Cantos laterales bermellón de 3px
+   - Doble filete horizontal marfil (exterior por box-shadow, interior a 4px)
+   ---------------------------------------------- */
+.lacado {
+  position: relative;
+  background:
+    var(--seigaiha-ondas) var(--seigaiha-pos, 0 0) / var(--seigaiha-size),
+    rgba(5, 4, 4, .88);
+  border-left: 3px solid var(--red);
+  border-right: 3px solid var(--red);
+  box-shadow:
+    0 -1px 0 var(--line),
+    0 1px 0 var(--line),
+    0 24px 70px rgba(0, 0, 0, .82);
+  backdrop-filter: blur(8px);
+}
+
+.lacado::before,
+.lacado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+
+.lacado::before { top: 4px; }
+.lacado::after  { bottom: 4px; }
+
+/* Variante para tarjetas e ítems interiores */
+.tarjeta-lacada {
+  position: relative;
+  background:
+    var(--seigaiha-ondas) 0 0 / var(--seigaiha-size),
+    rgba(10, 9, 9, .86);
+  border-left: 2px solid var(--red);
+  border-right: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: border-color .45s ease, transform .45s var(--ease), box-shadow .45s ease;
+}
+
+.tarjeta-lacada::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 1px;
+  background: rgba(241, 234, 219, .12);
+  pointer-events: none;
+}
+
+.tarjeta-lacada:hover,
+.tarjeta-lacada:focus-within {
+  border-right-color: var(--line-strong);
+  border-top-color: var(--line-strong);
+  border-bottom-color: var(--line-strong);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .75), 0 0 28px rgba(200, 16, 28, .14);
+}
+
+/* Franja divisoria con ondas Seigaiha */
+.franja-seigaiha {
+  height: 22px;
+  background:
+    var(--seigaiha-ondas-intensas) 0 0 / var(--seigaiha-size),
+    rgba(200, 16, 28, .06);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Sello tradicional japonés (.hanko) ---------- */
+.hanko {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  background: rgba(0, 0, 0, .45);
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--jp);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1;
+  transform: rotate(-4deg);
+  transition: background .4s ease, color .4s ease, transform .4s var(--ease), box-shadow .4s ease;
+}
+
+button.hanko {
+  padding: 0;
+  cursor: pointer;
+}
+
+button.hanko:hover,
+button.hanko:focus-visible,
+.hanko.activo {
+  background: var(--red);
+  color: var(--ink);
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 0 22px rgba(200, 16, 28, .45);
+}
+
+/* ---------- Botón ceremonial ---------- */
+.btn-ceremonial {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .62rem 1.25rem;
+  background:
+    var(--seigaiha-ondas) 0 0 / var(--seigaiha-size),
+    rgba(0, 0, 0, .78);
+  border: 0;
+  border-left: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+  box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: .66rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .45s ease, box-shadow .45s ease, color .45s ease, transform .35s ease;
+}
+
+.btn-ceremonial .kj-mini {
+  font-family: var(--jp);
+  font-size: .92rem;
+  letter-spacing: 0;
+  color: var(--red);
+  transition: color .45s ease;
+}
+
+.btn-ceremonial:hover,
+.btn-ceremonial:focus-visible {
+  background:
+    var(--seigaiha-ondas-intensas) 0 0 / var(--seigaiha-size),
+    rgba(200, 16, 28, .22);
+  box-shadow: inset 0 1px 0 var(--line-strong), inset 0 -1px 0 var(--line-strong), 0 0 24px rgba(200, 16, 28, .25);
+}
+
+.btn-ceremonial:hover .kj-mini,
+.btn-ceremonial:focus-visible .kj-mini {
+  color: var(--ink);
+}

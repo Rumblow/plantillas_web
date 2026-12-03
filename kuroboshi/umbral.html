@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>門 · Umbral — Kuroboshi</title>
+  <meta name="description" content="Portal del Umbral de Kuroboshi: inicia un encargo o accede al espacio privado.">
+  <meta name="theme-color" content="#000000">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.6 200 200'%3E%3Crect y='-8.6' width='200' height='200' fill='%23000'/%3E%3Cpolygon fill='%23c8101c' points='100,10 121.2,70.9 185.6,72.2 134.2,111.1 152.9,172.8 100,136 47.1,172.8 65.8,111.1 14.4,72.2 78.8,70.9'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;500;600&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/patrones.css">
+  <link rel="stylesheet" href="css/umbral.css">
+</head>
+<body class="pagina-umbral">
+
+  <!-- Linterna de fondo con patrón Seigaiha a contraluz -->
+  <div class="linterna" id="linterna" aria-hidden="true"></div>
+
+  <!-- Cabecera con retorno directo a la estancia Umbral -->
+  <header class="site-header">
+    <a class="brand" href="index.html">Kuroboshi<small>黒星</small></a>
+    <div class="header-meta">
+      <a class="portal-link" href="index.html#umbral">
+        <span class="kanji" aria-hidden="true">←</span>
+        <span class="label-txt">Volver al santuario</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="umbral-main">
+    <div class="lacado umbral-contenedor">
+      <div class="umbral-emblema">
+        <span class="hanko" aria-hidden="true">門</span>
+        <h1>El Umbral</h1>
+        <p>Bajo el arco apuntado se abre la puerta del estudio</p>
+      </div>
+
+      <!-- Selector accesible de modo -->
+      <div class="umbral-tabs" role="tablist" aria-label="Modo del umbral">
+        <button type="button" role="tab" id="tab-encargo" aria-selected="true" aria-controls="vista-encargo">
+          <span class="kj-tab" aria-hidden="true">書</span>
+          <span>Encargo / Mensaje</span>
+        </button>
+        <button type="button" role="tab" id="tab-acceso" aria-selected="false" aria-controls="vista-acceso">
+          <span class="kj-tab" aria-hidden="true">鍵</span>
+          <span>Acceso privado</span>
+        </button>
+      </div>
+
+      <!-- ================= PESTAÑA 1: ENCARGO / CONTACTO ================= -->
+      <section class="umbral-vista" id="vista-encargo" role="tabpanel" aria-labelledby="tab-encargo">
+        <form id="form-encargo" novalidate>
+          <fieldset class="propositos">
+            <legend class="sr-only">Naturaleza de la consulta</legend>
+            <label class="proposito">
+              <input type="radio" name="proposito" value="Proyecto" checked>
+              <span><b>形</b><small>Proyecto</small></span>
+            </label>
+            <label class="proposito">
+              <input type="radio" name="proposito" value="Dirección">
+              <span><b>策</b><small>Dirección</small></span>
+            </label>
+            <label class="proposito">
+              <input type="radio" name="proposito" value="Alianza">
+              <span><b>盟</b><small>Alianza</small></span>
+            </label>
+          </fieldset>
+
+          <div class="campo-grupo">
+            <div class="campo">
+              <label for="c-nombre">Nombre o Estudio</label>
+              <div class="campo-control">
+                <input id="c-nombre" name="nombre" type="text" autocomplete="name" required>
+              </div>
+              <p class="campo-error" id="err-c-nombre" role="alert"></p>
+            </div>
+
+            <div class="campo">
+              <label for="c-correo">Correo electrónico</label>
+              <div class="campo-control">
+                <input id="c-correo" name="correo" type="email" autocomplete="email" required>
+              </div>
+              <p class="campo-error" id="err-c-correo" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="c-mensaje">Propósito y alcance</label>
+            <div class="campo-control">
+              <textarea id="c-mensaje" name="mensaje" placeholder="Describe tu idea, plazos estimados o consulta…" required></textarea>
+            </div>
+            <p class="campo-error" id="err-c-mensaje" role="alert"></p>
+          </div>
+
+          <p class="estado-envio" id="estado-encargo" role="status" aria-live="polite" hidden></p>
+
+          <button type="submit" class="btn-ceremonial btn-enviar">
+            <span class="kj-mini" aria-hidden="true">印</span>
+            <span>Sellar y enviar mensaje</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= PESTAÑA 2: ACCESO PRIVADO ================= -->
+      <section class="umbral-vista" id="vista-acceso" role="tabpanel" aria-labelledby="tab-acceso" hidden>
+        <form id="form-acceso" novalidate>
+          <div class="campo">
+            <label for="a-correo">Correo registrado</label>
+            <div class="campo-control">
+              <input id="a-correo" name="correo" type="email" autocomplete="email" required>
+            </div>
+            <p class="campo-error" id="err-a-correo" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label for="a-clave">Llave de acceso</label>
+            <div class="campo-control">
+              <input id="a-clave" name="clave" type="password" autocomplete="current-password" minlength="6" required>
+              <button type="button" class="btn-ver" aria-label="Mostrar contraseña">Mostrar</button>
+            </div>
+            <p class="campo-error" id="err-a-clave" role="alert"></p>
+          </div>
+
+          <div class="umbral-aux">
+            <span>Archivo para clientes y miembros</span>
+            <button type="button" class="enlace-sutil" id="olvido-clave">¿Extraviaste tu llave?</button>
+          </div>
+
+          <p class="estado-envio" id="estado-acceso" role="status" aria-live="polite" hidden></p>
+
+          <button type="submit" class="btn-ceremonial btn-enviar">
+            <span class="kj-mini" aria-hidden="true">門</span>
+            <span>Cruzar hacia el archivo</span>
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/datos.js"></script>
+  <script src="js/linterna.js"></script>
+  <script src="js/umbral.js"></script>
+</body>
+</html>

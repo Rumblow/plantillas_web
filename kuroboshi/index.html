@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>黒星 · Kuroboshi — Plantilla Multipropósito</title>
+  <meta name="description" content="Kuroboshi (黒星): plantilla web multipropósito de estética gótico-japonesa con estancias interactivas y textura lacada Seigaiha.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Favicon SVG: estrella bermellón sobre negro -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -8.6 200 200'%3E%3Crect y='-8.6' width='200' height='200' fill='%23000'/%3E%3Cpolygon fill='%23c8101c' points='100,10 121.2,70.9 185.6,72.2 134.2,111.1 152.9,172.8 100,136 47.1,172.8 65.8,111.1 14.4,72.2 78.8,70.9'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;500;600&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/patrones.css">
+  <link rel="stylesheet" href="css/estrella.css">
+  <link rel="stylesheet" href="css/estancias.css">
+
+  <noscript>
+    <style>.velo-entrada { display: none !important; }</style>
+  </noscript>
+</head>
+<body class="escena-fija">
+
+  <!-- Velo ritual de bienvenida en Cartela Lacada Seigaiha -->
+  <div class="velo-entrada" id="velo-entrada">
+    <div class="lacado velo-caja">
+      <span class="velo-sub">黒星 · Santuario Digital</span>
+      <p class="velo-titulo">Kuroboshi</p>
+      <p class="velo-verso">Antes de la forma, el silencio. Toca el sello de cinabrio para recorrer las cuatro estancias.</p>
+      <button type="button" class="velo-boton" id="entrar-santuario">
+        <span class="hanko" aria-hidden="true">序</span>
+        <span class="velo-hint">Quebrar el sello · Entrar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Linterna de fondo: revela el grabado Seigaiha a contraluz del cursor -->
+  <div class="linterna" id="linterna" aria-hidden="true"></div>
+
+  <!-- Cabecera superior fija -->
+  <header class="site-header">
+    <a class="brand" href="#inicio">Kuroboshi<small>黒星</small></a>
+    <div class="header-meta">
+      <div class="count" id="cnt" aria-live="polite">01 / 04</div>
+      <a class="portal-link" href="umbral.html" aria-label="Ir al portal del Umbral">
+        <span class="kanji" aria-hidden="true">門</span>
+        <span class="label-txt">Umbral</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Pista horizontal de las 4 estancias (generada desde js/datos.js) -->
+  <main class="track" id="track"></main>
+
+  <!-- Anillo astrolábico / heráldico exterior -->
+  <div class="orbit" id="orbit" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <circle class="ring-main" cx="100" cy="100" r="95"/>
+      <circle class="ring-inner" cx="100" cy="100" r="89"/>
+      <line class="tick" x1="100" y1="2" x2="100" y2="9"/>
+      <line class="tick" x1="198" y1="100" x2="191" y2="100"/>
+      <line class="tick" x1="100" y1="198" x2="100" y2="191"/>
+      <line class="tick" x1="2" y1="100" x2="9" y2="100"/>
+      <polygon class="diamond" points="100,0 102.2,3.5 100,7 97.8,3.5"/>
+    </svg>
+  </div>
+
+  <!-- Estrella central con grabado interior Seigaiha -->
+  <div class="star" id="star" role="button" tabindex="0" aria-label="Siguiente estancia">
+    <svg viewBox="0 -8.6 200 200" aria-hidden="true">
+      <defs>
+        <pattern id="svg-seigaiha" width="22" height="11" patternUnits="userSpaceOnUse">
+          <circle cx="11" cy="11" r="9" fill="none" stroke="rgba(0,0,0,.24)" stroke-width=".9"/>
+          <circle cx="11" cy="11" r="5.5" fill="none" stroke="rgba(241,234,219,.09)" stroke-width=".7"/>
+          <circle cx="0" cy="11" r="9" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>
+          <circle cx="22" cy="11" r="9" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".7"/>
+        </pattern>
+      </defs>
+      <polygon class="star-base" points="100,10 121.2,70.9 185.6,72.2 134.2,111.1 152.9,172.8 100,136 47.1,172.8 65.8,111.1 14.4,72.2 78.8,70.9"/>
+      <polygon class="star-pattern" points="100,10 121.2,70.9 185.6,72.2 134.2,111.1 152.9,172.8 100,136 47.1,172.8 65.8,111.1 14.4,72.2 78.8,70.9"/>
+      <polygon class="star-inner-line" points="100,24 117.5,74.2 170.6,75.3 128.2,107.4 143.6,158.3 100,128 56.4,158.3 71.8,107.4 29.4,75.3 82.5,74.2"/>
+    </svg>
+  </div>
+
+  <!-- Título superpuesto al centro óptico de la estrella -->
+  <div class="ttl" id="ttl" aria-live="polite">
+    <span class="k" id="k"></span>
+    <span class="t" id="t"></span>
+    <span class="s" id="s"></span>
+  </div>
+
+  <!-- Índice inferior con textura lacada Seigaiha -->
+  <nav class="banner lacado" id="banner" aria-label="Índice de estancias">
+    <ul id="idx"></ul>
+    <div class="bar" id="bar"></div>
+  </nav>
+
+  <!-- Sala interior desplegable (Cartela Lacada / Puertas Fusuma) -->
+  <div class="estancia-overlay" id="estancia-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="lacado estancia-caja">
+      <header class="estancia-cabecera">
+        <div class="estancia-id">
+          <span class="hanko" id="modal-sello" aria-hidden="true">序</span>
+          <div class="estancia-titulos">
+            <span class="kicker" id="modal-kicker"></span>
+            <h2 id="modal-titulo"></h2>
+          </div>
+        </div>
+        <button type="button" class="estancia-cerrar" id="modal-cerrar">Cerrar · 閉</button>
+      </header>
+
+      <div class="estancia-cuerpo" id="modal-cuerpo"></div>
+
+      <footer class="estancia-pie">
+        <span id="modal-pie-info"></span>
+        <div class="estancia-nav-btns">
+          <button type="button" id="modal-est-prev">← Estancia anterior</button>
+          <button type="button" id="modal-est-next">Siguiente estancia →</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/linterna.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/estancias.js"></script>
+</body>
+</html>
